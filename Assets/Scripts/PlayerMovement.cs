@@ -1,0 +1,103 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerMovement : MonoBehaviour
+{
+    [Header("References")]
+    [SerializeField] private InputActionReference moveAction;
+    [SerializeField] private InputActionReference dashAction;
+
+    [Header("Movement")]
+    [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float gravity = -20f;
+
+    [Header("Dash")]
+    [SerializeField] private float dashSpeed = 15f;
+    [SerializeField] private float dashDuration = 0.2f;
+    [SerializeField] private float dashCooldown = 1f;
+
+    private bool isDashing;
+    private float dashTimer;
+    private float dashCooldownTimer;
+    private Vector3 dashDirection;
+
+    private CharacterController controller;
+    private Vector3 velocity;
+
+    private void Awake()
+    {
+        controller = GetComponent<CharacterController>();
+    }
+
+    private void OnEnable()
+    {
+        moveAction.action.Enable();
+        dashAction.action.Enable();
+    }
+
+    private void OnDisable()
+    {
+        moveAction.action.Disable();
+        dashAction.action.Disable();
+    }
+
+    private void Update()
+    {
+        // Lecture de l'input (Vector2 venant du clavier ou gamepad)
+        Vector2 input = moveAction.action.ReadValue<Vector2>();
+
+        // Conversion en isométrique
+        Vector3 move = new Vector3(input.x, 0f, input.y);
+        move = Quaternion.Euler(0, 45f, 0) * move;
+
+        // Logique du timer de dash
+        if (dashCooldownTimer > 0f)
+        {
+            dashCooldownTimer -= Time.deltaTime;
+        }
+
+        // Déclenchement du dash
+        if (dashAction.action.WasPressedThisFrame() && !isDashing && dashCooldownTimer <= 0f)
+        {
+            if (move.sqrMagnitude > 0.01f)
+            {
+                dashDirection = move.normalized;
+            }
+            else
+            {
+                dashDirection = transform.forward;
+            }
+
+            isDashing = true;
+            dashTimer = dashDuration;
+            dashCooldownTimer = dashCooldown;
+        }
+
+        // Si le joueur est en plein dash
+        if (isDashing)
+        {
+            controller.Move(dashDirection * dashSpeed * Time.deltaTime);
+
+            dashTimer -= Time.deltaTime;
+
+            if (dashTimer <= 0f)
+            {
+                isDashing = false;
+            }
+        }
+        else
+        {
+            // Mouvement normal
+            controller.Move(move * moveSpeed * Time.deltaTime);
+        }
+
+        // Gravité
+        if (controller.isGrounded && velocity.y < 0)
+        {
+            velocity.y = -2f;
+        }
+
+        velocity.y += gravity * Time.deltaTime;
+        controller.Move(velocity * Time.deltaTime);
+    }
+}
