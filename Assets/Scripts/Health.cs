@@ -8,6 +8,7 @@ public class Health : MonoBehaviour, IDamageable<int>, IKillable
     [SerializeField] private int _minHealth;
     [SerializeField] private int _currentHealth;
     private int _defaultHealth = 50;
+    public int CurrentHealth => _currentHealth;
 
     #region Setup
 
