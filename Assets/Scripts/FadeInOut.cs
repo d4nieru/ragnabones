@@ -1,47 +1,68 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class FadeInOut : MonoBehaviour
 {
     public CanvasGroup canvasGroup;
-    public bool fadein = false;
-    public bool fadeout = false;
+    public float fadeSpeed = 2f;
+    public bool persistAcrossScenes = true;
 
-    public float TimeToFade;
-
-    void Update()
+    void Awake()
     {
-        if(fadein == true)
-        {
-            if(canvasGroup.alpha < 1)
-            {
-                canvasGroup.alpha += TimeToFade * Time.deltaTime;
-                if(canvasGroup.alpha >= 1)
-                {
-                    fadein = false;
-                }
-            }
-        }
+        if (persistAcrossScenes)
+            DontDestroyOnLoad(gameObject);
 
-        if(fadein == true)
+        if (canvasGroup == null)
+            canvasGroup = GetComponentInChildren<CanvasGroup>();
+        if (canvasGroup != null && canvasGroup.alpha > 1f) canvasGroup.alpha = 1f;
+    }
+
+    IEnumerator FadeTo(float target)
+    {
+        if (canvasGroup == null) yield break;
+        while (!Mathf.Approximately(canvasGroup.alpha, target))
         {
-            if(canvasGroup.alpha >= 0)
-            {
-                canvasGroup.alpha -= TimeToFade * Time.deltaTime;
-                if(canvasGroup.alpha <= 0)
-                {
-                    fadeout = false;
-                }
-            }
+            canvasGroup.alpha = Mathf.MoveTowards(canvasGroup.alpha, target, fadeSpeed * Time.deltaTime);
+            yield return null;
         }
     }
 
     public void FadeIn()
     {
-        fadein = true;
+        StartCoroutine(FadeTo(1f));
     }
 
     public void FadeOut()
     {
-        fadeout = true;
+        StartCoroutine(FadeTo(0f));
+    }
+
+    public IEnumerator FadeInRoutine()
+    {
+        yield return StartCoroutine(FadeTo(1f));
+    }
+    
+    public IEnumerator FadeOutRoutine()
+    {
+        yield return StartCoroutine(FadeTo(0f));
+    }
+
+    public void StartReload()
+    {
+        StartCoroutine(ReloadSceneCoroutine());
+    }
+
+    IEnumerator ReloadSceneCoroutine()
+    {
+        yield return StartCoroutine(FadeTo(1f));
+
+        var op = SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().buildIndex);
+        while (!op.isDone)
+            yield return null;
+
+        yield return null;
+
+        yield return StartCoroutine(FadeTo(0f));
     }
 }
