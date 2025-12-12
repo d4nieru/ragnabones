@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 7137826248596485021}
   - component: {fileID: 8302716141250803041}
   - component: {fileID: 205028070850728770}
+  - component: {fileID: 8159100466894500100}
   m_Layer: 0
   m_Name: Monster
   m_TagString: Enemy
@@ -130,3 +131,25 @@ MonoBehaviour:
   _maxHealth: 15
   _minHealth: 0
   _currentHealth: 15
+--- !u!114 &8159100466894500100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 252356268897725578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cdbbb475ad86094083dd484552079c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FieldOfView
+  radius: 7
+  angle: 100
+  playerRef: {fileID: 0}
+  targetMask:
+    serializedVersion: 2
+    m_Bits: 8
+  obstructionMask:
+    serializedVersion: 2
+    m_Bits: 64
+  canSeePlayer: 0
