@@ -8,20 +8,23 @@ public class PlayerWeaponHandler : MonoBehaviour
     [SerializeField] private InputActionReference lightAttackAction;
     [SerializeField] private InputActionReference mediumAttackAction;
 
-    [SerializeField] private GameObject prefabTest;
-
     [Header("Weapon")]
     [SerializeField] private WeaponEvent OnWeaponPickedUp;
     [SerializeField] private WeaponData currentWeapon;
 
-    [SerializeField] private float attackFOV = 60f;
+    [Range(0, 360)]
+    public float angle = 90f;
+
+    public float radius;
+
+    [SerializeField] private LayerMask targetMask;
 
     private float attackCooldownTimer;
 
     private void OnEnable()
     {
-        lightAttackAction.action.started += LightAttack;
-        mediumAttackAction.action.started += MediumAttack;
+        lightAttackAction.action.performed += LightAttack;
+        mediumAttackAction.action.performed += MediumAttack;
 
         //WeaponEvents.OnWeaponPickedUp += EquipWeapon;
         OnWeaponPickedUp.OnEventRaised += EquipWeapon;
@@ -58,7 +61,10 @@ public class PlayerWeaponHandler : MonoBehaviour
 
             Debug.Log("Light attack has been done");
         }
-        Debug.Log("NO ITEM : Light attack has been done");
+        else
+        {
+            Debug.Log("NO ITEM : Light attack has been done");
+        }
     }
 
     private void MediumAttack(InputAction.CallbackContext ctx)
@@ -67,49 +73,48 @@ public class PlayerWeaponHandler : MonoBehaviour
         {
             Debug.Log("Medium attack has been done");
         }
-        Debug.Log("NO ITEM : Medium attack has been done");
+        else
+        {
+            Debug.Log("NO ITEM : Medium attack has been done");
+        }
     }
 
     public void EquipWeapon(WeaponData newWeapon)
     {
         currentWeapon = newWeapon;
+        radius = newWeapon.attackRange;
         Debug.Log("Weapon equipped: " + newWeapon.weaponName);
     }
 
     public void TryAttack(WeaponData weaponData)
     {
-        //if (attackCooldownTimer > 0f) return;
+        if (attackCooldownTimer > 0f) return;
 
-        //attackCooldownTimer = weaponData.attackRate;
+        // Reset du cooldown
+        attackCooldownTimer = weaponData.attackRate;
 
-        //// On récupère tous les colliders dans la range
-        //Collider[] hits = Physics.OverlapSphere(transform.position, weaponData.attackRange);
+        if (weaponData.isMelee)
+        {
+            Collider[] hits = Physics.OverlapSphere(transform.position, weaponData.attackRange, targetMask);
 
-        //foreach (var hit in hits)
-        //{
-        //    // Ignore le joueur lui-même
-        //    if (hit.gameObject == gameObject) continue;
+            foreach (var hit in hits)
+            {
+                Vector3 directionToTarget = (hit.transform.position - transform.position).normalized;
 
-        //    // Calcul angle entre direction du joueur et cible
-        //    Vector3 directionToTarget = (hit.transform.position - transform.position).normalized;
-        //    float angle = Vector3.Angle(transform.forward, directionToTarget);
-
-        //    if (angle <= attackFOV / 2f)
-        //    {
-        //        // Ici tu peux appliquer les dégats si le GameObject a l'interface IDamage
-        //        if (hit.TryGetComponent<IDamage>(out var damageable))
-        //        {
-        //            damageable.TakeDamage(weaponData.damage);
-        //        }
-        //    }
-        //}
-
-        //if (attackCooldownTimer > 0f) return;
-
-        //// Reset du cooldown
-        //attackCooldownTimer = weaponData.attackRate;
-
-        //Vector3 spawnPos = transform.position + transform.forward * currentWeapon.attackRange;
-        //Instantiate(prefabTest, spawnPos, Quaternion.identity);
+                if (Vector3.Angle(transform.forward, directionToTarget) < angle / 2)
+                {
+                    //float distanceToTarget = Vector3.Distance(transform.position, hit.transform.position);
+                    Debug.Log($"Hit : {hit.name}");
+                    if (hit.TryGetComponent<IDamageable<int>>(out var damageable))
+                    {
+                        damageable.TakeDamage(weaponData.damage);
+                    }
+                }
+                else
+                {
+                    Debug.Log("Il y avait aucun monstre à l'horizon..");
+                }
+            }
+        }
     }
 }

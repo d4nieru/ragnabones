@@ -24,13 +24,11 @@ public class PlayerMovement : MonoBehaviour
     private CharacterController controller;
     private Vector3 velocity;
 
-    private Transform characterVisual;
     private Vector3 lastMoveDir = Vector3.forward;
 
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
-        characterVisual = GetComponentInChildren<Transform>();
     }
 
     private void OnEnable()
@@ -61,7 +59,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         Quaternion targetRotation = Quaternion.LookRotation(lastMoveDir);
-        characterVisual.rotation = targetRotation;
+        transform.rotation = targetRotation;
 
         // Logique du timer de dash
         if (dashCooldownTimer > 0f)

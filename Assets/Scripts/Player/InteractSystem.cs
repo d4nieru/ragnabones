@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Interact : MonoBehaviour
+public class InteractSystem : MonoBehaviour
 {
     [Header("Interaction")]
     [SerializeField] private InputActionReference interactAction;

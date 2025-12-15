@@ -4,9 +4,9 @@ using UnityEngine;
 public class WeaponData : ScriptableObject
 {
     public string weaponName;
-    public float damage;
+    public int damage;
     public float attackRate;
-    public float attackRange;
+    public int attackRange;
 
     [Header("Optional")]
     //public GameObject projectilePrefab;

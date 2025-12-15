@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: Sword
   damage: 10
-  attackRate: 2
+  attackRate: 0.25
   attackRange: 3
   isMelee: 1
