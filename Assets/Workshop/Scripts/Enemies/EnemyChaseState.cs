@@ -24,6 +24,7 @@ public class EnemyChaseState : EnemyBaseState
         if (IsInAttackRange())
         {
             stateMachine.SwitchState(new EnemyAttackState(stateMachine));
+            Debug.Log("Player in attack range, switching to Attack State", stateMachine);
         }
     }
 
