@@ -19,13 +19,13 @@ public class PlayerContactDamage : MonoBehaviour
 
         if (theirHealth != null)
         {
-            theirHealth.TakeDamage(contactDamage);
+            theirHealth.Damage(contactDamage);
             Debug.Log($"{other.name} took {contactDamage} damage from contact with {name}");
         }
 
         if (myHealth != null)
         {
-            myHealth.TakeDamage(contactDamage);
+            myHealth.Damage(contactDamage);
             Debug.Log($"{name} took {contactDamage} damage from contact with {other.name}");
         }
     }

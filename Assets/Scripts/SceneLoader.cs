@@ -10,7 +10,7 @@ public class SceneLoader : MonoBehaviour
 
     void Start()
     {
-        fade = FindFirstObjectByType<FadeInOut>();
+        fade = FindObjectOfType<FadeInOut>();
     }
 
     public IEnumerator ChangeScene()
