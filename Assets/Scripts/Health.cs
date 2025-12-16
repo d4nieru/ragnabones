@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
-public class Health : MonoBehaviour, IDamageable<int>, IKillable
+public class Health : MonoBehaviour, IDamageable<int>
 {
     [SerializeField] private int _maxHealth;
     [SerializeField] private int _minHealth;
