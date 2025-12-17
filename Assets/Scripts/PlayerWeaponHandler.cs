@@ -1,6 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Unity.Cinemachine;
 
 public class PlayerWeaponHandler : MonoBehaviour
 {
@@ -11,6 +12,10 @@ public class PlayerWeaponHandler : MonoBehaviour
     [Header("Weapon")]
     [SerializeField] private WeaponEvent OnWeaponPickedUp;
     [SerializeField] private WeaponData currentWeapon;
+
+    [SerializeField] private CinemachineCamera cameraShake;
+
+    private CameraShakeController cameraShakeController;
 
     [Range(0, 360)]
     public float angle = 90f;
@@ -45,6 +50,10 @@ public class PlayerWeaponHandler : MonoBehaviour
         mediumAttackAction.action.Disable();
     }
 
+    private void Start()
+    {
+        cameraShakeController = cameraShake.GetComponent<CameraShakeController>();
+    }
     private void Update()
     {
         if (attackCooldownTimer > 0f)
@@ -104,10 +113,12 @@ public class PlayerWeaponHandler : MonoBehaviour
                 if (Vector3.Angle(transform.forward, directionToTarget) < angle / 2)
                 {
                     //float distanceToTarget = Vector3.Distance(transform.position, hit.transform.position);
-                    Debug.Log($"Hit : {hit.name}");
+                    
                     if (hit.TryGetComponent<IDamageable<int>>(out var damageable))
                     {
-                        damageable.TakeDamage(weaponData.damage);
+                        Debug.Log($"Hit : {hit.name} | degat de l'épée : -{weaponData.damage}");
+                        cameraShakeController.ShakeDefault();
+                        damageable.Damage(weaponData.damage);
                     }
                 }
                 else

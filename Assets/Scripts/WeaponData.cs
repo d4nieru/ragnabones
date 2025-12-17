@@ -7,6 +7,7 @@ public class WeaponData : ScriptableObject
     public int damage;
     public float attackRate;
     public int attackRange;
+    public int knockbackForce;
 
     [Header("Optional")]
     //public GameObject projectilePrefab;

@@ -16,7 +16,8 @@ GameObject:
   - component: {fileID: -3672947916980441163}
   - component: {fileID: 4321109101309063862}
   - component: {fileID: 6294795294126371527}
-  m_Layer: 0
+  - component: {fileID: 7093889083911099029}
+  m_Layer: 7
   m_Name: Monster_Elite
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -159,7 +160,19 @@ MonoBehaviour:
       m_Calls: []
   OnDead:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3233783170968134815}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &4321109101309063862
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -177,6 +190,8 @@ MonoBehaviour:
   <Health>k__BackingField: {fileID: -3672947916980441163}
   <Animator>k__BackingField: {fileID: 8326910740410851383}
   <EnemyData>k__BackingField: {fileID: 11400000, guid: 7d2f4633489d9c045ab3042b46c42ff2, type: 2}
+  <WeaponHandler>k__BackingField: {fileID: 7093889083911099029}
+  <WeaponData>k__BackingField: {fileID: 11400000, guid: 3b9650fcdacb3164aad591b611a415da, type: 2}
 --- !u!195 &6294795294126371527
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -199,6 +214,22 @@ NavMeshAgent:
   m_BaseOffset: 1
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &7093889083911099029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3233783170968134815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a64b78dd08d8c27408021236b45bd67a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponHandler
+  angle: 90
+  targetMask:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!1 &8290123371782195423
 GameObject:
   m_ObjectHideFlags: 0
@@ -209,7 +240,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3276874581852336216}
   - component: {fileID: 8326910740410851383}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Animator
   m_TagString: Untagged
   m_Icon: {fileID: 0}

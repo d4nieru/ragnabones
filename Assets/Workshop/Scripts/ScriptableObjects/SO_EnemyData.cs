@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "EnemyData", menuName = "ScriptableObjects/EnemyData", order = 1)]
+[CreateAssetMenu(fileName = "EnemyData", menuName = "Scriptable Objects/EnemyData", order = 1)]
 public class SO_EnemyData : ScriptableObject
 {
     public string Name = "Bot";
@@ -8,7 +8,7 @@ public class SO_EnemyData : ScriptableObject
     public float RoamingSpeed = 1;
     public float RoamingRange = 5;
     public float ChaseSpeed = 3;
-    public float AttackRange = 1;
+    /*public float AttackRange = 1;
     public float AttackSpeed = 3;
-    public int Damage = 20;
+    public float Damage = 10;*/
 }

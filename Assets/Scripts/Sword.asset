@@ -16,4 +16,5 @@ MonoBehaviour:
   damage: 10
   attackRate: 0.25
   attackRange: 3
+  knockbackForce: 5
   isMelee: 1

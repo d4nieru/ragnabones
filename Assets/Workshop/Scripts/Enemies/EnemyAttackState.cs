@@ -2,18 +2,17 @@ using UnityEngine;
 
 public class EnemyAttackState : EnemyBaseState
 {
-    float attackTimer = 0;
+    float attackTimer = 2;
+    float cooldownBetweenAttacks = 2;
     public EnemyAttackState(EnemyStateMachine stateMachine) : base(stateMachine)
     {
     }
 
     public override void Enter()
     {
-        Debug.Log("Enters Attack State", stateMachine);
+        //Debug.Log("Enters Attack State", stateMachine);
+        attackTimer = 0f;
         stateMachine.Animator.SetTrigger("Attack");
-
-        // Add damage logic
-
     }
 
     public override void Exit()
@@ -22,16 +21,15 @@ public class EnemyAttackState : EnemyBaseState
 
     public override void Tick()
     {
-
         attackTimer += Time.deltaTime;
-        
-        if(attackTimer > stateMachine.EnemyData.AttackSpeed)
+
+        if (attackTimer >= cooldownBetweenAttacks/*stateMachine.WeaponData.attackRate*/)
         {
-            stateMachine.SwitchState(new EnemyAttackState(stateMachine));
+            stateMachine.WeaponHandler.TryAttack(stateMachine.WeaponData);
+            attackTimer = 0f;
         }
 
-
-        if(Vector3.Distance(stateMachine.transform.position, stateMachine.FieldOfView.playerRef.transform.position) > stateMachine.EnemyData.AttackRange)
+        if (Vector3.Distance(stateMachine.transform.position, stateMachine.FieldOfView.playerRef.transform.position) > stateMachine.WeaponData.attackRange)
         {
             stateMachine.SwitchState(new EnemyChaseState(stateMachine));
         }
