@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SuperSword
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   weaponName: SuperSword
-  damage: 5
+  damage: 15
   attackRate: 0.25
   attackRange: 3
   knockbackForce: 10

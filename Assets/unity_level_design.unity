@@ -11551,7 +11551,7 @@ MonoBehaviour:
     ScreenPosition: {x: 0, y: 0}
     DeadZone:
       Enabled: 1
-      Size: {x: 0.03, y: 0.03}
+      Size: {x: 0.02, y: 0.02}
     HardLimits:
       Enabled: 0
       Size: {x: 0.8, y: 0.8}
@@ -11561,8 +11561,8 @@ MonoBehaviour:
   Damping: {x: 1, y: 1, z: 1}
   Lookahead:
     Enabled: 1
-    Time: 0.15
-    Smoothing: 20
+    Time: 0.65
+    Smoothing: 10
     IgnoreY: 1
 --- !u!114 &193067539
 MonoBehaviour:
@@ -27382,7 +27382,7 @@ Transform:
   m_GameObject: {fileID: 467979126}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -35.80056, y: -4, z: -38.14}
+  m_LocalPosition: {x: -22.5, y: -4, z: -38.14}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -95490,6 +95490,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1613464693}
+        m_TargetAssemblyTypeName: Health, Assembly-CSharp
+        m_MethodName: SetMaxHealth
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1613464694
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95502,7 +95514,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ae10494ca278ef498f201809eba0932, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterKnockback
-  knockbackDecay: 10
 --- !u!1 &1614540390
 GameObject:
   m_ObjectHideFlags: 0
