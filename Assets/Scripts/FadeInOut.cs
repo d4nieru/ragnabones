@@ -10,8 +10,7 @@ public class FadeInOut : MonoBehaviour
 
     void Awake()
     {
-        if (persistAcrossScenes)
-            DontDestroyOnLoad(gameObject);
+        
 
         if (canvasGroup == null)
             canvasGroup = GetComponentInChildren<CanvasGroup>();

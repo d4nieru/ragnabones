@@ -6,8 +6,29 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Dungeon.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/DifferentLevel_Scene/Level_Medium1.unity
+    guid: 93f80e32e8cf6a94cbf68bab35081185
+  - enabled: 1
+    path: Assets/DifferentLevel_Scene/Level_Medium2.unity
+    guid: 4ef135938e2f29142b1be8c6a349db65
+  - enabled: 1
+    path: Assets/DifferentLevel_Scene/Level_Medium3.unity
+    guid: a043012644068114cab03eddfe7442f4
+  - enabled: 1
+    path: Assets/DifferentLevel_Scene/Level_Small1.unity
+    guid: 8448374992572e04d8f9f446d16a1073
+  - enabled: 1
+    path: Assets/DifferentLevel_Scene/Level_Small2.unity
+    guid: d7f1c3912cbbb61468e054ae7131aeb4
+  - enabled: 1
+    path: Assets/DifferentLevel_Scene/Level_Small3.unity
+    guid: 6ba81e27ac766614c9fd457e9ff01355
+  - enabled: 1
+    path: Assets/DifferentLevel_Scene/Level_Small4.unity
+    guid: 89916830bc24d204cb7296bf5f6e3bc3
+  - enabled: 1
+    path: Assets/DifferentLevel_Scene/Level_Small5.unity
+    guid: f7db8fe24bb0a364bbaa674095f95fcb
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
