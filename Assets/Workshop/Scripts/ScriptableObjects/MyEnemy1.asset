@@ -17,6 +17,6 @@ MonoBehaviour:
   RoamingSpeed: 1
   RoamingRange: 5
   ChaseSpeed: 3
-  AttackRange: 2
+  AttackRange: 3
   AttackSpeed: 3
   Damage: 10

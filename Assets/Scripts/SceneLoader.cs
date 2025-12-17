@@ -2,9 +2,12 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
+using System.Diagnostics;
 
 public class SceneLoader : MonoBehaviour
 {
+
+    [SerializeField] private string sceneName;
 
     FadeInOut fade;
 
@@ -17,7 +20,7 @@ public class SceneLoader : MonoBehaviour
     {
         fade.FadeIn();
         yield return new WaitForSeconds(1f);
-        SceneManager.LoadScene("Dungeon");
+        SceneManager.LoadScene(sceneName);
     }
    private void OnTriggerEnter(Collider collision)
    {
