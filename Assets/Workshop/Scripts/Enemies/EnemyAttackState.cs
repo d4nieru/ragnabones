@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class EnemyAttackState : EnemyBaseState
 {
-    float attackTimer = 2;
-    float cooldownBetweenAttacks = 2;
+    float attackTimer = 1;
+    float cooldownBetweenAttacks = 0.5f;
     public EnemyAttackState(EnemyStateMachine stateMachine) : base(stateMachine)
     {
     }

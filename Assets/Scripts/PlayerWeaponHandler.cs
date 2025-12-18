@@ -13,6 +13,8 @@ public class PlayerWeaponHandler : MonoBehaviour
     [SerializeField] private WeaponEvent OnWeaponPickedUp;
     [SerializeField] private WeaponData currentWeapon;
 
+    [SerializeField] private Animator animator;
+
     [SerializeField] private CinemachineCamera cameraShake;
 
     private CameraShakeController cameraShakeController;
@@ -66,6 +68,7 @@ public class PlayerWeaponHandler : MonoBehaviour
     {
         if (currentWeapon != null)
         {
+            animator.SetTrigger("Attack");
             TryAttack(currentWeapon);
 
             Debug.Log("Light attack has been done");

@@ -3,7 +3,7 @@
 //[RequireComponent(typeof(CharacterController))]
 public class CharacterKnockback : MonoBehaviour, IKnockbackable
 {
-    private float knockbackDecay = 10f;
+    private float knockbackDecay = 20f;
 
     private CharacterController controller;
     private Vector3 knockbackVelocity;
