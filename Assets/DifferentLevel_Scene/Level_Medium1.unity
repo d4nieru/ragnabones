@@ -3858,7 +3858,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b09178334faec14d9c2ce8a67e6fd0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FadeInOut
-  canvasGroup: {fileID: 0}
+  canvasGroup: {fileID: 1319320808}
   fadeSpeed: 2
   persistAcrossScenes: 1
 --- !u!114 &489040649
