@@ -10,6 +10,12 @@ public class EnemyStateMachine : BaseStateMachine
     [field:SerializeField] public Animator Animator { get; private set; }
     [field: SerializeField] public SO_EnemyData EnemyData { get; private set; }
 
+    [field: SerializeField] public WeaponHandler WeaponHandler { get; private set; }
+
+    [field: SerializeField] public WeaponData WeaponData { get; private set; }
+
+
+
     private void Start()
     {
         SetStartingState();

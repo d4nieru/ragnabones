@@ -32,6 +32,6 @@ public class EnemyChaseState : EnemyBaseState
     {
         float distance = Vector3.Distance(stateMachine.transform.position, stateMachine.FieldOfView.playerRef.transform.position);
 
-        return distance <= stateMachine.EnemyData.AttackRange;
+        return distance <= stateMachine.WeaponData.attackRange;
     }
 }

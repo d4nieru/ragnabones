@@ -26,5 +26,6 @@ public abstract class EnemyBaseState : BaseState
     protected void SetAnimatorSpeedParameter()
     {
         stateMachine.Animator.SetFloat("Speed", stateMachine.Agent.velocity.magnitude);
+        Debug.Log(stateMachine.Agent.velocity.magnitude);
     }
 }

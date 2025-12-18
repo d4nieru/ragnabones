@@ -4,8 +4,8 @@ using UnityEngine.Events;
 
 public class Health : MonoBehaviour, IDamageable<int>
 {
-    [SerializeField] int currentHealth;
-    [SerializeField] int maxHealth = 100;
+    [SerializeField] private int currentHealth = 100;
+    [SerializeField] private int maxHealth = 100;
 
     [SerializeField] UnityEvent OnDamaged;
     [SerializeField] UnityEvent OnDead;
@@ -29,6 +29,11 @@ public class Health : MonoBehaviour, IDamageable<int>
             OnDie?.Invoke();
             OnDead?.Invoke();
         }
+    }
+
+    public void SetMaxHealth()
+    {
+        currentHealth = maxHealth;
     }
 
 #if UNITY_EDITOR
