@@ -1,16 +1,17 @@
 using System.Collections.Generic;
+using System.Runtime.Serialization;
 using UnityEngine;
 
 public class ModularSpawner : MonoBehaviour
 {
     [Header("Configuration du Spawn")]
-    [SerializeField, Tooltip("Liste des prefabs à faire apparaître")]
+    [SerializeField, Tooltip("Liste des prefabs ï¿½ faire apparaï¿½tre")]
     private List<GameObject> spawnPrefabs = new List<GameObject>();
 
-    [SerializeField, Tooltip("Nombre minimum d'objets à spawner")]
+    [SerializeField, Tooltip("Nombre minimum d'objets ï¿½ spawner")]
     private int minSpawnCount = 1;
 
-    [SerializeField, Tooltip("Nombre maximum d'objets à spawner")]
+    [SerializeField, Tooltip("Nombre maximum d'objets ï¿½ spawner")]
     private int maxSpawnCount = 5;
 
     [Header("Zone de Spawn")]
@@ -30,11 +31,14 @@ public class ModularSpawner : MonoBehaviour
     [SerializeField, Tooltip("Offset en Y pour le spawn")]
     private float heightOffset = 0f;
 
-    [SerializeField, Tooltip("Parent pour les objets spawnés")]
+    [SerializeField, Tooltip("Parent pour les objets spawnï¿½s")]
     private Transform spawnParent;
 
     private List<GameObject> spawnedObjects = new List<GameObject>();
 
+    [SerializeField] SO_IntVariable levelCount;
+
+    [SerializeField] SO_AnimationCurve spawnCurve;
     public enum SpawnAreaType
     {
         Box,
@@ -51,17 +55,19 @@ public class ModularSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// Fait apparaître les objets selon les paramètres définis
+    /// Fait apparaï¿½tre les objets selon les paramï¿½tres dï¿½finis
     /// </summary>
     public void SpawnObjects()
     {
         if (spawnPrefabs.Count == 0)
         {
-            Debug.LogWarning("Aucun prefab défini dans le spawner!");
+            Debug.LogWarning("Aucun prefab dï¿½fini dans le spawner!");
             return;
         }
 
-        int spawnCount = Random.Range(minSpawnCount, maxSpawnCount + 1);
+        int randomValue = Random.Range(minSpawnCount, maxSpawnCount + 1);
+
+        int spawnCount = GetEnemyCountForLevel(randomValue);
 
         for (int i = 0; i < spawnCount; i++)
         {
@@ -78,11 +84,11 @@ public class ModularSpawner : MonoBehaviour
             spawnedObjects.Add(obj);
         }
 
-        Debug.Log($"Spawné {spawnCount} objets");
+        Debug.Log($"Spawnï¿½ {spawnCount} objets");
     }
 
     /// <summary>
-    /// Spawn un nombre spécifique d'objets
+    /// Spawn un nombre spï¿½cifique d'objets
     /// </summary>
     public void SpawnObjects(int count)
     {
@@ -103,7 +109,7 @@ public class ModularSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// Spawn un prefab spécifique
+    /// Spawn un prefab spï¿½cifique
     /// </summary>
     public GameObject SpawnSpecificPrefab(GameObject prefab, Vector3? position = null)
     {
@@ -120,7 +126,7 @@ public class ModularSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// Obtient une position aléatoire selon le type de zone
+    /// Obtient une position alï¿½atoire selon le type de zone
     /// </summary>
     private Vector3 GetRandomSpawnPosition()
     {
@@ -151,7 +157,7 @@ public class ModularSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// Sélectionne un prefab aléatoire de la liste
+    /// Sï¿½lectionne un prefab alï¿½atoire de la liste
     /// </summary>
     private GameObject GetRandomPrefab()
     {
@@ -159,7 +165,7 @@ public class ModularSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// Détruit tous les objets spawnés
+    /// Dï¿½truit tous les objets spawnï¿½s
     /// </summary>
     public void ClearSpawnedObjects()
     {
@@ -182,7 +188,7 @@ public class ModularSpawner : MonoBehaviour
         SpawnObjects();
     }
 
-    // Visualisation dans l'éditeur
+    // Visualisation dans l'ï¿½diteur
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
@@ -219,5 +225,12 @@ public class ModularSpawner : MonoBehaviour
             Gizmos.DrawLine(lastPoint, newPoint);
             lastPoint = newPoint;
         }
+    }
+
+    private int GetEnemyCountForLevel(int randomValue)
+    {
+        float curveValue = spawnCurve.Value.Evaluate(levelCount.Value);
+        int enemyCount = Mathf.CeilToInt(randomValue * curveValue);
+        return enemyCount;
     }
 }
