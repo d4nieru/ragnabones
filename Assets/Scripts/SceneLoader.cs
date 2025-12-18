@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 using System.Diagnostics;
+using UnityEngine.Events;
 
 public class SceneLoader : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class SceneLoader : MonoBehaviour
     [SerializeField] private string sceneName;
 
     FadeInOut fade;
+
+    public UnityEvent OnSceneLoad;
 
     void Start()
     {
@@ -27,6 +30,7 @@ public class SceneLoader : MonoBehaviour
       if (collision.CompareTag("Player"))
         {
             StartCoroutine(ChangeScene());
+            OnSceneLoad.Invoke();
         }
    }
 
