@@ -50,12 +50,18 @@ public class PlayerMovement : MonoBehaviour
         // Lecture de l'input (Vector2 venant du clavier ou gamepad)
         Vector2 input = moveAction.action.ReadValue<Vector2>();
 
-        // Conversion en isométrique
+        // Bloque l'input pendant le dash
+        if (isDashing)
+        {
+            input = Vector2.zero;
+        }
+
         Vector3 move = new Vector3(input.x, 0f, input.y);
         move = Quaternion.Euler(0, 45f, 0) * move;
 
-        bool isMoving = move.sqrMagnitude > 0.01f;
+        bool isMoving = move.sqrMagnitude > 0.001f && !isDashing;
         animator.SetBool("IsRunning", isMoving);
+        animator.SetBool("IsDashing", isDashing);
 
         // Rotation du visuel
         if (move.sqrMagnitude > 0.01f)
