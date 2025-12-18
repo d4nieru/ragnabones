@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4ff665f4a511ca4d881bfdd859c4d51, type: 3}
   m_Name: Timer_Float
   m_EditorClassIdentifier: Assembly-CSharp::SO_FloatVariable
-  <Value>k__BackingField: 0
+  <Value>k__BackingField: 107.30781
