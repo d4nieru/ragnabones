@@ -51,7 +51,7 @@ public class EnemyRoamingState : EnemyBaseState
         }
     }
 
-    private void OnDamaged()
+    private void OnDamaged(int value)
     {
         stateMachine.SwitchState(new EnemyChaseState(stateMachine));
     }

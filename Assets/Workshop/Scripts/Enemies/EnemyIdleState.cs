@@ -22,7 +22,7 @@ public class EnemyIdleState : EnemyBaseState
         ChasePlayerIfSeen();
     }
 
-    private void OnDamaged()
+    private void OnDamaged(int value)
     {
         stateMachine.SwitchState(new EnemyChaseState(stateMachine));
     }

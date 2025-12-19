@@ -1,20 +1,33 @@
 using System;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class Health : MonoBehaviour, IDamageable<int>
 {
     [SerializeField] private int currentHealth = 100;
     [SerializeField] private int maxHealth = 100;
 
-    public UnityEvent OnDamaged;
+    [SerializeField] private bool InitializeLife = true;
+
+    public UnityEvent<int> InitializeEvent;
+
+    public UnityEvent<int> OnDamaged;
     public UnityEvent OnDead;
 
     public event Action OnDie;
 
     private void Awake()
     {
-        currentHealth = maxHealth;
+        if (InitializeLife == true)
+        {
+            currentHealth = maxHealth;
+        }
+    }
+
+    private void OnEnable()
+    {
+        InitializeEvent?.Invoke(currentHealth);
     }
 
     
@@ -22,7 +35,7 @@ public class Health : MonoBehaviour, IDamageable<int>
     {
         currentHealth = Mathf.Max(currentHealth - amount, 0);
 
-        OnDamaged?.Invoke();
+        OnDamaged?.Invoke(currentHealth);
 
         if (currentHealth <= 0)
         {
