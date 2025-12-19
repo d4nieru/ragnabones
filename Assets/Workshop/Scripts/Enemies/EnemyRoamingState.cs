@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -22,10 +23,13 @@ public class EnemyRoamingState : EnemyBaseState
             Debug.Log("Roaming probability not filled, entering Idle state", stateMachine);
             stateMachine.SwitchState(new EnemyIdleState(stateMachine));
         }
+
+        stateMachine.Health.OnDamaged.AddListener(OnDamaged);
     }
 
     public override void Exit()
     {
+        stateMachine.Health.OnDamaged.RemoveListener(OnDamaged);
     }
 
     public override void Tick()
@@ -45,5 +49,10 @@ public class EnemyRoamingState : EnemyBaseState
                 Debug.Log("Go to random Path", stateMachine);
             }
         }
+    }
+
+    private void OnDamaged()
+    {
+        stateMachine.SwitchState(new EnemyChaseState(stateMachine));
     }
 }

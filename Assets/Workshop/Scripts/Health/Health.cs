@@ -7,8 +7,8 @@ public class Health : MonoBehaviour, IDamageable<int>
     [SerializeField] private int currentHealth = 100;
     [SerializeField] private int maxHealth = 100;
 
-    [SerializeField] UnityEvent OnDamaged;
-    [SerializeField] UnityEvent OnDead;
+    public UnityEvent OnDamaged;
+    public UnityEvent OnDead;
 
     public event Action OnDie;
 
