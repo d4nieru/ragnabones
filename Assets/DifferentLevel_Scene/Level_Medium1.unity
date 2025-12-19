@@ -4112,95 +4112,15 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8550454576233571772, guid: 123839b16878fc34dac9d0fefa34b959, type: 3}
+    - target: {fileID: 2372745883602209993, guid: 123839b16878fc34dac9d0fefa34b959, type: 3}
       propertyPath: canvasGroup
       value: 
       objectReference: {fileID: 1319320808}
-    m_RemovedComponents:
-    - {fileID: 8550454576233571772, guid: 123839b16878fc34dac9d0fefa34b959, type: 3}
-    - {fileID: 4386263548160584866, guid: 123839b16878fc34dac9d0fefa34b959, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 418336793867993908, guid: 123839b16878fc34dac9d0fefa34b959, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 489040650}
-    - targetCorrespondingSourceObject: {fileID: 418336793867993908, guid: 123839b16878fc34dac9d0fefa34b959, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 489040649}
-    - targetCorrespondingSourceObject: {fileID: 418336793867993908, guid: 123839b16878fc34dac9d0fefa34b959, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 489040648}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 123839b16878fc34dac9d0fefa34b959, type: 3}
---- !u!1 &489040647 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 418336793867993908, guid: 123839b16878fc34dac9d0fefa34b959, type: 3}
-  m_PrefabInstance: {fileID: 489040646}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &489040648
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 489040647}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b09178334faec14d9c2ce8a67e6fd0b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FadeInOut
-  canvasGroup: {fileID: 1319320808}
-  fadeSpeed: 2
-  persistAcrossScenes: 1
---- !u!114 &489040649
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 489040647}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 206ad339d909d074bb8691670f5b08ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SceneLoader
-  sceneName: Level_Small5
-  OnSceneLoad:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 11400000, guid: 17857e5d008208c4b8697c1ed4d10e11, type: 2}
-        m_TargetAssemblyTypeName: SO_IntVariable, Assembly-CSharp
-        m_MethodName: Add
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!65 &489040650
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 489040647}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.5995911, y: 3.2848544, z: 2.3252392}
-  m_Center: {x: -0.29979557, y: 1.1424272, z: 0.09458125}
 --- !u!1001 &499259288
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15439,6 +15359,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8550454576233571772, guid: 123839b16878fc34dac9d0fefa34b959, type: 3}
+      propertyPath: canvasGroup
+      value: 
+      objectReference: {fileID: 1319320808}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
