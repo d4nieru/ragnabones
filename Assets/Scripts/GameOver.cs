@@ -1,13 +1,19 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GameOver : MonoBehaviour
 {
     [SerializeField] private GameObject player;
     [SerializeField] private Transform respawnPoint;
-    [SerializeField] private float respawnDelay = 3f;
 
     [SerializeField] private CheckpointEvent checkpointEvent;
+
+    private PlayerInput playerInput;
+
+    private CharacterController cc;
+    
+    private Animator animator;
 
     private void OnEnable()
     {
@@ -25,6 +31,10 @@ public class GameOver : MonoBehaviour
         {
             Debug.Log("You haven't set a respawn point !");
         }
+
+        cc = player.GetComponent<CharacterController>();
+        animator = player.GetComponentInChildren<Animator>();
+        playerInput = player.GetComponent<PlayerInput>();
     }
 
     private void SetRespawnPoint(Transform newRespawnPoint)
@@ -39,14 +49,28 @@ public class GameOver : MonoBehaviour
 
     private IEnumerator GameOverC()
     {
-        // Désactive le joueur
-        player.SetActive(false);
+        cc.enabled = false;
 
-        // Attente
-        yield return new WaitForSeconds(respawnDelay);
+        playerInput.SwitchCurrentActionMap("NoInput");
 
-        // Respawn
+        animator.SetBool("IsDead", true);
+
+        yield return null;
+
+        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+
+        float animationDuration = stateInfo.length / stateInfo.speed + 0.25f;
+
+        yield return new WaitForSeconds(animationDuration);
+
+        player.GetComponent<Health>().SetMaxHealth();
+
+        animator.SetBool("IsDead", false);
+
         player.transform.position = respawnPoint.position;
-        player.SetActive(true);
+
+        cc.enabled = true;
+
+        playerInput.SwitchCurrentActionMap("Player");
     }
 }

@@ -9,6 +9,7 @@ public class EnemyDeadState : EnemyBaseState
     public override void Enter()
     {
         stateMachine.Animator.SetBool("isDead", true);
+        stateMachine.capsuleCollider.enabled = false;
     }
 
     public override void Exit()
