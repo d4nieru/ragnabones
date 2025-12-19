@@ -1,7 +1,10 @@
 using System;
 using System.Collections;
 using Unity.VisualScripting;
+
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 
 public class FieldOfView : MonoBehaviour
@@ -57,7 +60,7 @@ public class FieldOfView : MonoBehaviour
         else return false;
     }
 
-
+#if UNITY_EDITOR
     private void OnDrawGizmosSelected()
     {
         Handles.color = Color.white;
@@ -83,5 +86,6 @@ public class FieldOfView : MonoBehaviour
 
         return new Vector3(Mathf.Sin(angleInDegrees * Mathf.Deg2Rad), 0, Mathf.Cos(angleInDegrees * Mathf.Deg2Rad));
     }
+#endif
 }
 
