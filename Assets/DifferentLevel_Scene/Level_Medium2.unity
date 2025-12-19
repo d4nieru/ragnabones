@@ -5763,6 +5763,34 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2111572083140651543, guid: 8875024f139bc8d4cb966714b8bfea4c, type: 3}
+      propertyPath: OnDead.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2111572083140651543, guid: 8875024f139bc8d4cb966714b8bfea4c, type: 3}
+      propertyPath: OnDead.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2111572083140651543, guid: 8875024f139bc8d4cb966714b8bfea4c, type: 3}
+      propertyPath: OnDead.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 811345120}
+    - target: {fileID: 2111572083140651543, guid: 8875024f139bc8d4cb966714b8bfea4c, type: 3}
+      propertyPath: OnDead.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2111572083140651543, guid: 8875024f139bc8d4cb966714b8bfea4c, type: 3}
+      propertyPath: OnDead.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LaunchGameOverCoroutine
+      objectReference: {fileID: 0}
+    - target: {fileID: 2111572083140651543, guid: 8875024f139bc8d4cb966714b8bfea4c, type: 3}
+      propertyPath: OnDead.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GameOver, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2111572083140651543, guid: 8875024f139bc8d4cb966714b8bfea4c, type: 3}
+      propertyPath: OnDead.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 4603729812195482790, guid: 8875024f139bc8d4cb966714b8bfea4c, type: 3}
       propertyPath: m_Name
       value: Canvas_LVL
@@ -12148,6 +12176,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player_Controller
       objectReference: {fileID: 0}
+    - target: {fileID: 2491709627656644527, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2491709627656644527, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     - target: {fileID: 4685222427900928269, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.19
@@ -12301,15 +12337,27 @@ MonoBehaviour:
   OnDead:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 811345120}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: GameOver, Assembly-CSharp
-        m_MethodName: LaunchGameOverCoroutine
+        m_MethodName: 
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 11400000, guid: 4604fd9fa424093448e530f5bc907488, type: 2}
+        m_TargetAssemblyTypeName: SO_FloatVariable, Assembly-CSharp
+        m_MethodName: Subtract
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 20
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2

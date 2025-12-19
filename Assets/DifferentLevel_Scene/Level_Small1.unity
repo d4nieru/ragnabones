@@ -1690,7 +1690,7 @@ Transform:
   m_GameObject: {fileID: 405142523}
   serializedVersion: 2
   m_LocalRotation: {x: 0.23911765, y: 0.3696438, z: -0.09904577, w: 0.89239913}
-  m_LocalPosition: {x: 7.222807, y: -0.086601734, z: 2.6390333}
+  m_LocalPosition: {x: 7.2203364, y: -0.086601734, z: 2.6415033}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2133,6 +2133,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player_Controller (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 2491709627656644527, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2491709627656644527, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     - target: {fileID: 3023236453822435251, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 13.24
@@ -2308,6 +2316,18 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 11400000, guid: 4604fd9fa424093448e530f5bc907488, type: 2}
+        m_TargetAssemblyTypeName: SO_FloatVariable, Assembly-CSharp
+        m_MethodName: Subtract
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 20
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
@@ -2902,7 +2922,7 @@ Transform:
   m_GameObject: {fileID: 640677389}
   serializedVersion: 2
   m_LocalRotation: {x: 0.23911765, y: 0.3696438, z: -0.09904577, w: 0.89239913}
-  m_LocalPosition: {x: 7.222807, y: -0.086601734, z: 2.6390333}
+  m_LocalPosition: {x: 7.2203364, y: -0.08660126, z: 2.6415033}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5463,6 +5483,34 @@ PrefabInstance:
     - target: {fileID: 551247338671322463, guid: 8875024f139bc8d4cb966714b8bfea4c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2111572083140651543, guid: 8875024f139bc8d4cb966714b8bfea4c, type: 3}
+      propertyPath: OnDead.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2111572083140651543, guid: 8875024f139bc8d4cb966714b8bfea4c, type: 3}
+      propertyPath: OnDead.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2111572083140651543, guid: 8875024f139bc8d4cb966714b8bfea4c, type: 3}
+      propertyPath: OnDead.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 163160998}
+    - target: {fileID: 2111572083140651543, guid: 8875024f139bc8d4cb966714b8bfea4c, type: 3}
+      propertyPath: OnDead.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2111572083140651543, guid: 8875024f139bc8d4cb966714b8bfea4c, type: 3}
+      propertyPath: OnDead.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LaunchGameOverCoroutine
+      objectReference: {fileID: 0}
+    - target: {fileID: 2111572083140651543, guid: 8875024f139bc8d4cb966714b8bfea4c, type: 3}
+      propertyPath: OnDead.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GameOver, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2111572083140651543, guid: 8875024f139bc8d4cb966714b8bfea4c, type: 3}
+      propertyPath: OnDead.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 4603729812195482790, guid: 8875024f139bc8d4cb966714b8bfea4c, type: 3}
       propertyPath: m_Name
