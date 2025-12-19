@@ -14,6 +14,8 @@ public class EnemyStateMachine : BaseStateMachine
 
     [field: SerializeField] public WeaponData WeaponData { get; private set; }
 
+    [field: SerializeField] public CapsuleCollider capsuleCollider { get; private set; }
+
 
 
     private void Start()

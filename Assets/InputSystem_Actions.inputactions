@@ -894,6 +894,12 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "NoInput",
+            "id": "44c7282f-e708-4763-91e7-3682f9de594d",
+            "actions": [],
+            "bindings": []
         }
     ],
     "controlSchemes": [

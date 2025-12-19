@@ -1,4 +1,6 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
@@ -16,6 +18,16 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float dashDuration = 0.2f;
     [SerializeField] private float dashCooldown = 1f;
 
+    [SerializeField] private Animator animator;
+
+    [SerializeField] private float footstepInterval = 0.5f;
+    private float footstepTimer;
+
+
+    [SerializeField] private AudioClip footstep;
+
+    private AudioSource audioSource;
+
     private bool isDashing;
     private float dashTimer;
     private float dashCooldownTimer;
@@ -26,11 +38,10 @@ public class PlayerMovement : MonoBehaviour
 
     private Vector3 lastMoveDir = Vector3.forward;
 
-    [SerializeField] private Animator animator;
-
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     private void OnEnable()
@@ -50,12 +61,18 @@ public class PlayerMovement : MonoBehaviour
         // Lecture de l'input (Vector2 venant du clavier ou gamepad)
         Vector2 input = moveAction.action.ReadValue<Vector2>();
 
-        // Conversion en isométrique
+        // Bloque l'input pendant le dash
+        if (isDashing)
+        {
+            input = Vector2.zero;
+        }
+
         Vector3 move = new Vector3(input.x, 0f, input.y);
         move = Quaternion.Euler(0, 45f, 0) * move;
 
-        bool isMoving = move.sqrMagnitude > 0.01f;
+        bool isMoving = move.sqrMagnitude > 0.001f && !isDashing;
         animator.SetBool("IsRunning", isMoving);
+        animator.SetBool("IsDashing", isDashing);
 
         // Rotation du visuel
         if (move.sqrMagnitude > 0.01f)
@@ -105,6 +122,11 @@ public class PlayerMovement : MonoBehaviour
         {
             // Mouvement normal
             controller.Move(move * moveSpeed * Time.deltaTime);
+
+            if (footstep != null)
+            {
+                PlayFootstep(isMoving);
+            }
         }
 
         // Gravité
@@ -116,4 +138,22 @@ public class PlayerMovement : MonoBehaviour
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
     }
+
+    private void PlayFootstep(bool isMoving)
+    {
+        if (!isMoving)
+        {
+            footstepTimer = 0f;
+            return;
+        }
+
+        footstepTimer -= Time.deltaTime;
+
+        if (footstepTimer <= 0f)
+        {
+            audioSource.PlayOneShot(footstep);
+            footstepTimer = footstepInterval;
+        }
+    }
+
 }

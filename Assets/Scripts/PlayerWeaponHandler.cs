@@ -1,7 +1,9 @@
+using Unity.Cinemachine;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Audio;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
-using Unity.Cinemachine;
 
 public class PlayerWeaponHandler : MonoBehaviour
 {
@@ -18,6 +20,8 @@ public class PlayerWeaponHandler : MonoBehaviour
     [SerializeField] private CinemachineCamera cameraShake;
 
     private CameraShakeController cameraShakeController;
+
+    [SerializeField] UnityEvent OnLightAttack;
 
     [Range(0, 360)]
     public float angle = 90f;
@@ -69,6 +73,9 @@ public class PlayerWeaponHandler : MonoBehaviour
         if (currentWeapon != null)
         {
             animator.SetTrigger("Attack");
+
+            OnLightAttack?.Invoke();
+
             TryAttack(currentWeapon);
 
             Debug.Log("Light attack has been done");
@@ -83,6 +90,7 @@ public class PlayerWeaponHandler : MonoBehaviour
     {
         if (currentWeapon != null)
         {
+            //TryAttack(currentWeapon);
             Debug.Log("Medium attack has been done");
         }
         else
