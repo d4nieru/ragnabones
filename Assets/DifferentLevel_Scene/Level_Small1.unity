@@ -2176,7 +2176,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a78700fb2784934bb8bfbcd49e74d6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIIntToSlider
-  intVariable: {fileID: 11400000, guid: abee49dbe75ccbb4fa94c0475806e4ae, type: 2}
+  player: {fileID: 1878155950}
   slider: {fileID: 545940250}
 --- !u!114 &545940250
 MonoBehaviour:
@@ -3981,6 +3981,87 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1570794120}
   m_SourcePrefab: {fileID: 100100000, guid: 908aa4d9dd7cded4288603c076e07e9d, type: 3}
+--- !u!1 &962798791
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 962798794}
+  - component: {fileID: 962798793}
+  - component: {fileID: 962798792}
+  m_Layer: 0
+  m_Name: Deadzone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &962798792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 962798791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c47f27125339147a4993ab37e1dc6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Deadzone
+  OnCollide:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1878155946}
+        m_TargetAssemblyTypeName: GameOver, Assembly-CSharp
+        m_MethodName: LaunchGameOverCoroutine
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!65 &962798793
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 962798791}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 100, y: 5, z: 100}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &962798794
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 962798791}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.95, y: -4.4, z: -10.09}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &970470704
 GameObject:
   m_ObjectHideFlags: 0
@@ -7274,7 +7355,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1194448421472099080, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.590715
+      value: -4.7072678
       objectReference: {fileID: 0}
     - target: {fileID: 1194448421472099080, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
       propertyPath: m_LocalPosition.y
@@ -7282,7 +7363,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1194448421472099080, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -6.737443
+      value: -6.6208897
+      objectReference: {fileID: 0}
+    - target: {fileID: 3104689007216800844, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 3104689007216800844, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -16.73
       objectReference: {fileID: 0}
     - target: {fileID: 3640013070467317536, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
       propertyPath: lightAttackAction
@@ -7294,15 +7383,15 @@ PrefabInstance:
       objectReference: {fileID: 1280306646}
     - target: {fileID: 4234275341496193112, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.590715
+      value: -4.707268
       objectReference: {fileID: 0}
     - target: {fileID: 4234275341496193112, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.9133983
+      value: 5.9133987
       objectReference: {fileID: 0}
     - target: {fileID: 4234275341496193112, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -6.737443
+      value: -6.6208906
       objectReference: {fileID: 0}
     - target: {fileID: 4666986386103722832, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
       propertyPath: m_Name
@@ -7315,8 +7404,103 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1353906016773711263, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1878155949}
   m_SourcePrefab: {fileID: 100100000, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
+--- !u!114 &1878155946 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7015515118604502097, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
+  m_PrefabInstance: {fileID: 1878155945}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ded021bacc9961f409ab2d3ce1585e01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameOver
+--- !u!1 &1878155947 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1353906016773711263, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
+  m_PrefabInstance: {fileID: 1878155945}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1878155948 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3640013070467317536, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
+  m_PrefabInstance: {fileID: 1878155945}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1878155950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef55f211bf0df5c40a5a7b72d9968b84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerWeaponHandler
+--- !u!114 &1878155949
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1878155947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e42ab13bbcc5ab49b5d5d7aa2ba4e71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimationEventDispatcher
+  onBossWalk:
+    m_PersistentCalls:
+      m_Calls: []
+  onBossAttack:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnemyWalk:
+    m_PersistentCalls:
+      m_Calls: []
+  onEnemyAttack:
+    m_PersistentCalls:
+      m_Calls: []
+  onPlayerWalk:
+    m_PersistentCalls:
+      m_Calls: []
+  onPlayerAttack:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1878155948}
+        m_TargetAssemblyTypeName: PlayerWeaponHandler, Assembly-CSharp
+        m_MethodName: PlayerAttack
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onPlayerSecondAttack:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1878155948}
+        m_TargetAssemblyTypeName: PlayerWeaponHandler, Assembly-CSharp
+        m_MethodName: PlayerSecondAttack
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onPlayerDash:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!1 &1878155950 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6606922233586497921, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
+  m_PrefabInstance: {fileID: 1878155945}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1892102254 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 908aa4d9dd7cded4288603c076e07e9d, type: 3}
@@ -8685,3 +8869,4 @@ SceneRoots:
   - {fileID: 1371896399}
   - {fileID: 1463507915}
   - {fileID: 1878155945}
+  - {fileID: 962798794}

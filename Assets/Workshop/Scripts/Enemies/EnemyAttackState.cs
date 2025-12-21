@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class EnemyAttackState : EnemyBaseState
 {
-    float attackTimer = 2;
-    float cooldownBetweenAttacks = 1.5f;
+    float attackTimer = 2f;
+    //float cooldownBetweenAttacks = 1.5f;
     public EnemyAttackState(EnemyStateMachine stateMachine) : base(stateMachine)
     {
     }
@@ -21,13 +21,13 @@ public class EnemyAttackState : EnemyBaseState
 
     public override void Tick()
     {
-        attackTimer += Time.deltaTime;
+        //attackTimer += Time.deltaTime;
 
-        if (attackTimer >= cooldownBetweenAttacks/*stateMachine.WeaponData.attackRate*/)
-        {
-            stateMachine.WeaponHandler.TryAttack(stateMachine.WeaponData);
-            attackTimer = 0f;
-        }
+        //if (attackTimer >= cooldownBetweenAttacks/*stateMachine.WeaponData.attackRate*/)
+        //{
+        //    //stateMachine.WeaponHandler.TryAttack(stateMachine.WeaponData);
+        //    attackTimer = 0f;
+        //}
 
         if (Vector3.Distance(stateMachine.transform.position, stateMachine.FieldOfView.playerRef.transform.position) > stateMachine.WeaponData.attackRange)
         {

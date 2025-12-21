@@ -10,23 +10,23 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private InputActionReference dashAction;
 
     [Header("Movement")]
-    [SerializeField] private float moveSpeed = 5f;
+    private float moveSpeed = 4.5f;
     [SerializeField] private float gravity = -20f;
 
     [Header("Dash")]
-    [SerializeField] private float dashSpeed = 15f;
+    private float dashSpeed = 9f;
     [SerializeField] private float dashDuration = 0.2f;
-    [SerializeField] private float dashCooldown = 1f;
+    private float dashCooldown = 1.25f;
 
     [SerializeField] private Animator animator;
 
-    [SerializeField] private float footstepInterval = 0.5f;
-    private float footstepTimer;
+    //[SerializeField] private float footstepInterval = 0.5f;
 
+    //private float footstepTimer;
 
-    [SerializeField] private AudioClip footstep;
+    //[SerializeField] private AudioClip footstep;
 
-    private AudioSource audioSource;
+    //private AudioSource audioSource;
 
     private bool isDashing;
     private float dashTimer;
@@ -41,7 +41,7 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
-        audioSource = GetComponent<AudioSource>();
+        //audioSource = GetComponent<AudioSource>();
     }
 
     private void OnEnable()
@@ -70,9 +70,18 @@ public class PlayerMovement : MonoBehaviour
         Vector3 move = new Vector3(input.x, 0f, input.y);
         move = Quaternion.Euler(0, 45f, 0) * move;
 
-        bool isMoving = move.sqrMagnitude > 0.001f && !isDashing;
-        animator.SetBool("IsRunning", isMoving);
-        animator.SetBool("IsDashing", isDashing);
+        bool isMoving = move.sqrMagnitude > 0.001f;
+
+        if (isDashing)
+        {
+            animator.SetBool("IsRunning", false);
+            animator.SetBool("IsDashing", true);
+        }
+        else
+        {
+            animator.SetBool("IsRunning", isMoving);
+            animator.SetBool("IsDashing", false);
+        }
 
         // Rotation du visuel
         if (move.sqrMagnitude > 0.01f)
@@ -121,12 +130,14 @@ public class PlayerMovement : MonoBehaviour
         else
         {
             // Mouvement normal
+            if (!controller.enabled) return;
+
             controller.Move(move * moveSpeed * Time.deltaTime);
 
-            if (footstep != null)
-            {
-                PlayFootstep(isMoving);
-            }
+            //if (footstep != null)
+            //{
+            //    PlayFootstep(isMoving);
+            //}
         }
 
         // Gravité
@@ -139,21 +150,21 @@ public class PlayerMovement : MonoBehaviour
         controller.Move(velocity * Time.deltaTime);
     }
 
-    private void PlayFootstep(bool isMoving)
-    {
-        if (!isMoving)
-        {
-            footstepTimer = 0f;
-            return;
-        }
+    ////private void PlayFootstep(bool isMoving)
+    ////{
+    ////    if (!isMoving)
+    ////    {
+    ////        footstepTimer = 0f;
+    ////        return;
+    ////    }
 
-        footstepTimer -= Time.deltaTime;
+    ////    footstepTimer -= Time.deltaTime;
 
-        if (footstepTimer <= 0f)
-        {
-            audioSource.PlayOneShot(footstep);
-            footstepTimer = footstepInterval;
-        }
-    }
+    ////    if (footstepTimer <= 0f)
+    ////    {
+    ////        audioSource.PlayOneShot(footstep);
+    ////        footstepTimer = footstepInterval;
+    ////    }
+    ////}
 
 }

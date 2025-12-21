@@ -21,10 +21,8 @@ public class PlayerWeaponHandler : MonoBehaviour
 
     private CameraShakeController cameraShakeController;
 
-    [SerializeField] UnityEvent OnLightAttack;
-
     [Range(0, 360)]
-    public float angle = 90f;
+    public float angle = 60f;
 
     public float radius;
 
@@ -74,9 +72,7 @@ public class PlayerWeaponHandler : MonoBehaviour
         {
             animator.SetTrigger("Attack");
 
-            OnLightAttack?.Invoke();
-
-            TryAttack(currentWeapon);
+            //TryAttack(currentWeapon);
 
             Debug.Log("Light attack has been done");
         }
@@ -90,7 +86,10 @@ public class PlayerWeaponHandler : MonoBehaviour
     {
         if (currentWeapon != null)
         {
-            //TryAttack(currentWeapon);
+            animator.SetTrigger("SecondAttack");
+            
+            //TrySecondAttack(currentWeapon);
+            
             Debug.Log("Medium attack has been done");
         }
         else
@@ -106,7 +105,12 @@ public class PlayerWeaponHandler : MonoBehaviour
         Debug.Log("Weapon equipped: " + newWeapon.weaponName);
     }
 
-    public void TryAttack(WeaponData weaponData)
+    public void PlayerAttack()
+    {
+        TryAttack(currentWeapon);
+    }
+
+    private void TryAttack(WeaponData weaponData)
     {
         if (attackCooldownTimer > 0f) return;
 
@@ -125,11 +129,60 @@ public class PlayerWeaponHandler : MonoBehaviour
                 {
                     //float distanceToTarget = Vector3.Distance(transform.position, hit.transform.position);
                     
-                    if (hit.TryGetComponent<IDamageable<int>>(out var damageable))
+                    if (hit.TryGetComponent(out IDamageable<int> damageable))
                     {
                         Debug.Log($"Hit : {hit.name} | degat de l'épée : -{weaponData.damage}");
                         cameraShakeController.ShakeDefault();
                         damageable.Damage(weaponData.damage);
+                    }
+
+                    if (hit.TryGetComponent(out IKnockbackable knockbackable))
+                    {
+                        knockbackable.ApplyKnockback(directionToTarget, weaponData.knockbackForce);
+                    }
+                }
+                else
+                {
+                    Debug.Log("Il y avait aucun monstre à l'horizon..");
+                }
+            }
+        }
+    }
+
+    public void PlayerSecondAttack()
+    {
+        TrySecondAttack(currentWeapon);
+    }
+
+    private void TrySecondAttack(WeaponData weaponData)
+    {
+        if (attackCooldownTimer > 0f) return;
+
+        // Reset du cooldown
+        attackCooldownTimer = weaponData.attackRate + 1f;
+
+        if (weaponData.isMelee)
+        {
+            Collider[] hits = Physics.OverlapSphere(transform.position, weaponData.attackRange, targetMask);
+
+            foreach (var hit in hits)
+            {
+                Vector3 directionToTarget = (hit.transform.position - transform.position).normalized;
+
+                if (Vector3.Angle(transform.forward, directionToTarget) < 110 / 2)
+                {
+                    //float distanceToTarget = Vector3.Distance(transform.position, hit.transform.position);
+
+                    if (hit.TryGetComponent(out IDamageable<int> damageable))
+                    {
+                        Debug.Log($"Hit : {hit.name} | degat de l'épée : -{weaponData.damage}");
+                        cameraShakeController.ShakeDefault();
+                        damageable.Damage(weaponData.damage * weaponData.damageMultiplier);
+                    }
+
+                    if (hit.TryGetComponent(out IKnockbackable knockbackable))
+                    {
+                        knockbackable.ApplyKnockback(directionToTarget, weaponData.knockbackForce);
                     }
                 }
                 else

@@ -15,6 +15,12 @@ public class CharacterKnockback : MonoBehaviour, IKnockbackable
 
     private void Update()
     {
+        if (controller == null)
+            return;
+
+        if (!controller.enabled)
+            return;
+
         if (knockbackVelocity.magnitude > 0.01f)
         {
             controller.Move(knockbackVelocity * Time.deltaTime);

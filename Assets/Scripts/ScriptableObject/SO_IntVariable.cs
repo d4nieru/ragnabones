@@ -22,4 +22,9 @@ public class SO_IntVariable : SO_Variables<int>
     {
          SetValue(Value - amount);
     }
+
+    public void SetMaxHealth()
+    {
+        SetValue(100);
+    }
 }
