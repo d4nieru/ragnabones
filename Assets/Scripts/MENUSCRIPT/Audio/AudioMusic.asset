@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: AudioMusic
   m_EditorClassIdentifier: Assembly-CSharp::AudioSettingsSO
   Master: 1
-  Music: 0.01792837
+  Music: 1
   SFX: 1
   onVolumeChanged: {fileID: 11400000, guid: c032d9cdf8b839e43a0d41de5a3177d5, type: 2}

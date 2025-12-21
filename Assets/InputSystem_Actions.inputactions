@@ -79,7 +79,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Echap",
+                    "name": "PauseMenu",
                     "type": "Button",
                     "id": "cd61a4c2-e487-4b31-9074-8e169ef2141c",
                     "expectedControlType": "",
@@ -393,7 +393,18 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Echap",
+                    "action": "PauseMenu",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "8efe11d1-9550-44fe-b24b-f1e4ee51f713",
+                    "path": "<Gamepad>/start",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PauseMenu",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

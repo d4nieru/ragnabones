@@ -3065,6 +3065,10 @@ PrefabInstance:
       propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 7433659875222842751, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
+      propertyPath: OnDamaged.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7483096884296422999, guid: 5e94861192bba2642a89b165f4adf05f, type: 3}
       propertyPath: moveSpeed
       value: 4.75
