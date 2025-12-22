@@ -15,7 +15,7 @@ public class UIFloatToText : MonoBehaviour
 
     private void OnFloatValueChanged(float value)
     {
-        text.text = floatVariable.Value.ToString("N2");
+        text.text = $"Timer : {floatVariable.Value.ToString("N2")}";
     }
 
     private void OnDisable()

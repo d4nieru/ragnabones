@@ -1,11 +1,15 @@
 using System;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
+
 
 public class TimerController : MonoBehaviour
 {
  
     [SerializeField] SO_FloatVariable timeVariable;
+
+    [SerializeField] SO_IntVariable killCountVariable;
 
     [SerializeField] UnityEvent OnDead;
 
@@ -25,6 +29,12 @@ public class TimerController : MonoBehaviour
             hasDeadInvoked = true;
             OnDead?.Invoke();
             this.enabled = false;
+
+            SceneManager.LoadScene(0);
+
+            timeVariable.SetValue(300);
+
+            killCountVariable.SetValue(0);
         }
     } 
 }

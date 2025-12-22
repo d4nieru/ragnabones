@@ -6,8 +6,12 @@ public class Deadzone : MonoBehaviour
 {
     [SerializeField] private UnityEvent OnCollide;
 
-    void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
     {
-        OnCollide?.Invoke();
+        if (other.CompareTag("Player"))
+        {
+            Debug.Log("TA TOUCHEEE LA ZONE");
+            OnCollide?.Invoke();
+        }
     }
 }

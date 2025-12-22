@@ -22,7 +22,7 @@ public class PlayerWeaponHandler : MonoBehaviour
     private CameraShakeController cameraShakeController;
 
     [Range(0, 360)]
-    public float angle = 60f;
+    public float angle = 90f;
 
     public float radius;
 
