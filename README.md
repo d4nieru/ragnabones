@@ -11,3 +11,9 @@ Game Developer (IA System, Increase Difficult, Begnning of Roguelike system, Sta
 
 ## Daniel Leal Furtado
 Game Developer (Player Mouvement, Attack System, Knoback System etc...), Unity Integration
+
+## Ethaniel Marin
+Game Artist (3D, Sound, 2D)
+
+## Mathias
+Level Designer, Unity Integration
