@@ -2,7 +2,7 @@
 
 ## Resume
 
-This project was a study project that consisted of making a game in one week with only one developer team, so we divided the tasks among ourselves to better organize ourselves.
+This project was a study project that consisted of making a game in 10 days with only one developer team, so we divided the tasks among ourselves to better organize ourselves.
 
 ### Team
 
